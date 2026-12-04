@@ -52,7 +52,8 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.05;mar
 .gs{margin:0}
 @media(max-width:600px){.gm{flex-wrap:wrap}.gfig{order:-1;width:100%;height:20vh;aspect-ratio:auto}.gfig img{object-fit:contain}}
 /* paper cut-out: a thin white edge around Anju wherever she appears */
-.loader .fig img,.hfig img,.gfig img,.afig img,.buddy,.contact .wave{filter:drop-shadow(1.6px 0 0 #fff) drop-shadow(-1.6px 0 0 #fff) drop-shadow(0 1.6px 0 #fff) drop-shadow(0 -1.6px 0 #fff) drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+.loader .fig img,.hfig img,.gfig img,.afig img,.buddy{filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+.contact .wave{filter:drop-shadow(1.6px 0 0 #fff) drop-shadow(-1.6px 0 0 #fff) drop-shadow(0 1.6px 0 #fff) drop-shadow(0 -1.6px 0 #fff) drop-shadow(0 8px 10px rgba(0,0,0,.35))}
 /* top bar */
 .top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 24px;transition:background .3s,box-shadow .3s}
 .top.solid{background:rgba(19,16,15,.88);backdrop-filter:blur(6px);box-shadow:0 1px 0 rgba(0,0,0,.08)}
@@ -308,7 +309,7 @@ footer{padding:30px 24px;text-align:center;color:var(--soft);font-size:14px}
 (()=>{
 const E=PF.esc,P=PF.byId,$=s=>document.querySelector(s);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const VIEWS=9,vsrc=i=>`img/r${i}.svg`;
+const VIEWS=9,vsrc=i=>`img/t/r${i}.webp`;
 const fill=el=>Array.from({length:VIEWS},(_,i)=>{const im=new Image();im.src=vsrc(i);im.alt='';if(!i)im.className='on';el.appendChild(im);return im});
 const show=(arr,i)=>arr.forEach((im,k)=>im.classList.toggle('on',k===i));
 
@@ -363,14 +364,14 @@ const projHTML=(id,i)=>{const p=P[id],flip=i%2,vids=p.vids||[];
  <div class="txt reveal"><p class="k">${num[id]} · ${p.sub?E(P[p.sub].title.split(':')[0])+' · '+E(p.subLabel||'part two'):E(kind(p))}</p><h3 id="h-${id}">${E(p.title)}</h3>
  ${p.logline?`<p class="lg">${E(p.logline)}</p>`:''}<p>${E(p.text)}</p>${p.quote?`<blockquote class="mq"><p>“${E(p.quote[0])}”</p><cite>${E(p.quote[1])}</cite></blockquote>`:''}<div class="tags">${p.tags.map(t=>`<span class="tag">${E(t)}</span>`).join('')}</div>
  </div>
- <div class="media reveal pf-gal${p.fit?' fit':''}${(p.lead||1)>1?' two':''}${p.lead===4?' quad':''}${p.side?' side':''}">${lead}<img class="buddy" src="img/r${flip?3:7}.svg" data-look="${flip?3:7}" alt=""></div></div></section>
+ <div class="media reveal pf-gal${p.fit?' fit':''}${(p.lead||1)>1?' two':''}${p.lead===4?' quad':''}${p.side?' side':''}">${lead}<img class="buddy" src="img/t/r${flip?3:7}.webp" data-look="${flip?3:7}" alt=""></div></div></section>
  ${rest||p.board?`<section class="page2" aria-label="More from ${E(p.title)}"><div class="wrap"><p class="hand">more from ${E(p.title)} →</p>${rest?`<div class="board pf-gal${p.fit?' fit':''}">${rest}</div>`:''}${p.board?`<p class="k" style="margin:6vh 0 18px">Storyboard · ${p.board[1]} frames</p><div class="sbgrid">${Array.from({length:p.board[1]},(_,k)=>`<button class="sbf" data-sb="${id}" data-k="${k}" aria-label="Storyboard frame ${k+1}, view larger"><img src="img/sb/${p.board[0]}${String(k+1).padStart(2,'0')}.webp" alt="Storyboard frame ${k+1}" loading="lazy"><span>${k+1}</span></button>`).join('')}</div>`:''}</div></section>`:''}`};
 $('#projects').outerHTML=order.slice(0,games).map(projHTML).join('')+`<div class="part wrap reveal"><span class="k">Part two</span><h2>Short <em>animations</em></h2><p class="hand" style="margin-top:10px">stories I’m writing, designing and animating, still in progress</p></div>`+order.slice(games).map((id,i)=>projHTML(id,i+games)).join('');
 document.querySelectorAll('[data-flip]').forEach(f=>PF.flip(f));
 // storyboard frames open in the viewer, in order
 document.addEventListener('click',e=>{const b=e.target.closest('.sbf');if(!b)return;const p=P[b.dataset.sb];PF.lb.open(Array.from({length:p.board[1]},(_,k)=>['sb/'+p.board[0]+String(k+1).padStart(2,'0'),'Storyboard frame '+(k+1)]),+b.dataset.k)});
 // the little companion turns to face you when you look at the work
-document.querySelectorAll('.proj').forEach(sec=>{const b=sec.querySelector('.buddy'),m=sec.querySelector('.media');if(!b||!m)return;m.addEventListener('pointerenter',()=>{b.src='img/r0.svg'});m.addEventListener('pointerleave',()=>{b.src='img/r'+b.dataset.look+'.svg'})});
+document.querySelectorAll('.proj').forEach(sec=>{const b=sec.querySelector('.buddy'),m=sec.querySelector('.media');if(!b||!m)return;m.addEventListener('pointerenter',()=>{b.src='img/t/r0.webp'});m.addEventListener('pointerleave',()=>{b.src='img/t/r'+b.dataset.look+'.webp'})});
 // hide the "scroll sideways" note when everything already fits
 // pause looping clips that are off screen
 const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(!v.loop)return;if(e.isIntersecting&&!reduce)v.play().catch(()=>{});else v.pause()}));document.querySelectorAll('video').forEach(v=>{if(reduce&&v.loop){v.removeAttribute('autoplay');v.pause()}vio.observe(v)});
