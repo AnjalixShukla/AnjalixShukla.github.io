@@ -1,2 +1,0 @@
-# AnjalixShukla.github.io
-Portfolio

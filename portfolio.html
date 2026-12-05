@@ -61,6 +61,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.05;mar
 .top nav{display:flex;gap:6px}
 .top nav a{text-decoration:none;font-weight:500;padding:10px 14px;border-radius:999px}
 .top nav a:hover{background:var(--rose)}
+.top nav a.play{background:#f2a8bf;color:#2a1a20;font-weight:700}
 
 /* hero: a full turn */
 #hero{height:320vh;position:relative}
@@ -232,6 +233,14 @@ footer{padding:30px 24px;text-align:center;color:var(--soft);font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.say,.mat{transition:none}}
 .hl .motto{display:block;margin:0 0 10px;font-family:Fraunces,serif;font-style:italic;color:#f2a8bf;font-size:.95em}
+.brief{margin-top:14px}.brief b{display:block;font:700 11px Karla,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#f2a8bf;margin-bottom:4px}
+#about{padding-bottom:4vh}#work{padding-top:6vh;padding-bottom:0}
+#list li:last-child,#list li:last-child a{border-bottom:0}
+.page2{padding-bottom:6vh}.part{padding:8vh 0 4vh}.contact{padding-top:10vh}
+.lreach{position:absolute;left:0;right:0;bottom:5vh;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px;padding:0 20px;font:500 14px Karla,sans-serif;color:var(--soft)}.lreach a{color:#f2a8bf;text-decoration:none}.lreach a:hover{text-decoration:underline}
+.contact{padding:8vh 0 3vh}.contact .wave{height:min(44vh,400px);margin:0 auto 6px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}.contact h2{margin:0;font-size:clamp(42px,6vw,92px)}.contact p{margin:12px auto 18px}footer{padding:14px 24px 18px}
+.hreach{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 10px;font:600 14px Karla,sans-serif}.hreach a{color:#f2a8bf;text-decoration:none;border-bottom:1px solid rgba(242,168,191,.4)}.hreach a:hover{border-color:#f2a8bf}.hreach span{color:var(--soft)}
+#work{scroll-margin-top:84px}
 </style>
 </head>
 <body class="loading">
@@ -241,6 +250,7 @@ footer{padding:30px 24px;text-align:center;color:var(--soft);font-size:14px}
   <div class="pc" id="pc">0%</div>
   <div class="hand">Anjali is getting ready…</div>
  </div>
+ <div class="lreach"><a href="mailto:Shukla.anjali2857@gmail.com">Shukla.anjali2857@gmail.com</a><span>·</span><a href="https://www.linkedin.com/in/anjali-shukla-10838035a/" target="_blank" rel="noopener">LinkedIn</a><span>·</span><a href="https://www.instagram.com/anjalishukla.work/" target="_blank" rel="noopener">Instagram</a><span>·</span><a href="https://www.behance.net/anjalishukla18" target="_blank" rel="noopener">Animation portfolio</a></div>
 </div>
 
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-q" hidden>
@@ -251,28 +261,19 @@ footer{padding:30px 24px;text-align:center;color:var(--soft);font-size:14px}
 </div>
 <header class="top" id="top">
  <a class="logo" href="#hero">Anjali Shukla</a>
- <nav aria-label="Main"><a href="index.html">Play ✦</a><a href="#work">Work</a><a href="#about">About</a><a class="keep" href="#contact">Say hello</a></nav>
+ <nav aria-label="Main"><a class="keep play" href="index.html">Play ✦</a><a href="#about">About</a><a href="#work">Work</a><a class="keep" href="#contact">Say hello</a></nav>
 </header>
 
 <main>
  <section id="hero" aria-label="Introduction">
   <div class="stage">
-   <div class="hl"><p class="k">Portfolio · 2026</p><h1>Anjali<br><em>Shukla</em></h1><p><span class="motto">“The mind of Shinobu, the heart of Mitsuri, the spirit of Black Widow.”</span>Game artist and animator. Final-year B.Des Animation &amp; Digital Media, Unitedworld Institute of Design.</p></div>
+   <div class="hl"><p class="k">Portfolio · 2026</p><h1>Anjali<br><em>Shukla</em></h1><p><span class="motto">“The mind of Shinobu, the heart of Mitsuri, the spirit of Black Widow.”</span>Game artist and animator. Final-year B.Des Animation &amp; Digital Media, Unitedworld Institute of Design.</p><p class="hreach"><a href="mailto:Shukla.anjali2857@gmail.com">✉ Shukla.anjali2857@gmail.com</a><span>·</span><a href="https://www.linkedin.com/in/anjali-shukla-10838035a/" target="_blank" rel="noopener">LinkedIn</a></p></div>
    <div class="hfig" id="hfig" role="img" aria-label="Anjali’s own character: curly hair, red glasses, red scarf, a flowered kurta and a crossbody bag, turning around"></div>
    <div class="hr" id="hr" aria-live="polite"></div>
    <div class="ring" id="ring" aria-hidden="true"></div>
    <p class="cue k" id="cue">Scroll, she’ll turn around</p>
   </div>
  </section>
-
- <section class="sec" id="work" aria-labelledby="work-h">
-  <div class="wrap">
-   <div class="sec-h"><h2 id="work-h">Selected work</h2><p class="hand">click one ↓</p></div>
-   <ol class="list" id="list"></ol>
-  </div>
- </section>
-
- <div id="projects"></div>
 
  <section class="sec" id="about" aria-labelledby="about-h">
   <div class="wrap about">
@@ -291,9 +292,18 @@ footer{padding:30px 24px;text-align:center;color:var(--soft);font-size:14px}
   </div>
  </section>
 
+ <section class="sec" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+   <div class="sec-h"><h2 id="work-h">Selected work</h2></div>
+   <ol class="list" id="list"></ol>
+  </div>
+ </section>
+
+ <div id="projects"></div>
+
  <section class="contact" id="contact" aria-labelledby="contact-h">
   <div class="wrap">
-   <img class="wave reveal" src="img/r0.svg" alt="">
+   <img class="wave reveal" src="img/t/r0.webp" alt="">
    <h2 id="contact-h" class="reveal">Let’s make <em>something</em>.</h2>
    <p class="reveal">Open to game art, concept art, animation and illustration work. Looking forward to working with you :)</p>
    <div class="links reveal" id="links"></div>
@@ -344,9 +354,9 @@ function hero(){const s=$('#hero'),r=s.getBoundingClientRect(),len=r.height-inne
 const num={};{let n=0;}
 const order=['underwater','powerups','alphabet','digest','space','crane','hub','minis','bavraa','mr','annie'];const games=order.filter(id=>P[id].kind==='game').length;
 {let n=0;order.forEach(id=>{if(!P[id].sub)n++;num[id]=String(n).padStart(2,'0')})}
-$('#list').innerHTML=order.filter(id=>!P[id].sub).map((id,i)=>{const p=P[id];return`<li${p.sub?' class="sub"':''}><a href="#p-${id}" data-img="${p.peek?PF.src(p.peek):p.imgs[0]?PF.src(p.imgs[0][0]):'img/'+p.vids[0][0]+'-poster.webp'}"><span class="n">${p.sub?'↳':num[id]}</span><span class="t">${E(p.title)}</span><span class="s">${E(p.sub?'Part of the Snake Game':p.kind==='game'?'Game art · internship'+(p.wip?' · in development':''):'Short animation · in progress')}</span></a></li>`}).join('');
+$('#list').innerHTML=order.filter(id=>!P[id].sub).map((id,i)=>{const p=P[id];return`<li${p.sub?' class="sub"':''}><a href="#p-${id}" data-img="${p.peek?PF.src(p.peek):p.imgs[0]?PF.src(p.imgs[0][0]):'img/'+p.vids[0][0]+'-poster.webp'}"><span class="n">${p.sub?'↳':num[id]}</span><span class="t">${E(p.title)}</span><span class="s">${E(p.sub?'Part of the Snake Game':p.ui?'UI art · internship':p.kind==='game'?'Game art · internship'+(p.wip?' · in development':''):'Short animation'+(p.done?'':' · in progress'))}</span></a></li>`}).join('');
 const vid=(v,cls='')=>{const [k,cap,loop]=v;return loop?`<video class="${cls}" src="vid/${k}.mp4" poster="img/${k}-poster.webp" autoplay muted loop playsinline aria-label="${E(cap)}"></video>`:`<video class="${cls}" src="vid/${k}.mp4" poster="img/${k}-poster.webp" controls playsinline preload="metadata" aria-label="${E(cap)}"></video>`};
-const kind=p=>p.kind==='game'?'Game art · Make Things Simple'+(p.wip?' · in development':''):'Short animation · in progress';
+const kind=p=>p.ui?'UI art · Make Things Simple':p.kind==='game'?'Game art · Make Things Simple'+(p.wip?' · in development':''):'Short animation'+(p.done?'':' · in progress');
 const projHTML=(id,i)=>{const p=P[id],flip=i%2,vids=p.vids||[];
  // page one: the story and one big piece (a clip if there is one)
  let lead,from=0;
@@ -362,7 +372,7 @@ const projHTML=(id,i)=>{const p=P[id],flip=i%2,vids=p.vids||[];
   p.imgs.slice(from).map((m,k)=>{const j=k+from;return`<figure class="pol" style="--r:${rot(j+3)}deg"><button class="mat" data-p="${id}" data-j="${j}" aria-label="View larger: ${E(m[1])}"><img src="${PF.src(m[0])}" alt="${E(m[1])}" loading="lazy"></button><figcaption>${E(m[1])}</figcaption></figure>`}).join('');
  return`<section class="proj${flip?' flip':''}${p.wide?' wide':''}" id="p-${id}" aria-labelledby="h-${id}"><div class="wrap pg">
  <div class="txt reveal"><p class="k">${num[id]} · ${p.sub?E(P[p.sub].title.split(':')[0])+' · '+E(p.subLabel||'part two'):E(kind(p))}</p><h3 id="h-${id}">${E(p.title)}</h3>
- ${p.logline?`<p class="lg">${E(p.logline)}</p>`:''}<p>${E(p.text)}</p>${p.quote?`<blockquote class="mq"><p>“${E(p.quote[0])}”</p><cite>${E(p.quote[1])}</cite></blockquote>`:''}<div class="tags">${p.tags.map(t=>`<span class="tag">${E(t)}</span>`).join('')}</div>
+ ${p.logline?`<p class="lg">${E(p.logline)}</p>`:''}<p>${E(p.text)}</p>${p.brief?`<p class="brief"><b>Brief</b>${E(p.brief)}</p>`:''}${p.quote?`<blockquote class="mq"><p>“${E(p.quote[0])}”</p><cite>${E(p.quote[1])}</cite></blockquote>`:''}<div class="tags">${p.tags.map(t=>`<span class="tag">${E(t)}</span>`).join('')}</div>
  </div>
  <div class="media reveal pf-gal${p.fit?' fit':''}${(p.lead||1)>1?' two':''}${p.lead===4?' quad':''}${p.side?' side':''}">${lead}<img class="buddy" src="img/t/r${flip?3:7}.webp" data-look="${flip?3:7}" alt=""></div></div></section>
  ${rest||p.board?`<section class="page2" aria-label="More from ${E(p.title)}"><div class="wrap"><p class="hand">more from ${E(p.title)} →</p>${rest?`<div class="board pf-gal${p.fit?' fit':''}">${rest}</div>`:''}${p.board?`<p class="k" style="margin:6vh 0 18px">Storyboard · ${p.board[1]} frames</p><div class="sbgrid">${Array.from({length:p.board[1]},(_,k)=>`<button class="sbf" data-sb="${id}" data-k="${k}" aria-label="Storyboard frame ${k+1}, view larger"><img src="img/sb/${p.board[0]}${String(k+1).padStart(2,'0')}.webp" alt="Storyboard frame ${k+1}" loading="lazy"><span>${k+1}</span></button>`).join('')}</div>`:''}</div></section>`:''}`};
@@ -390,6 +400,13 @@ if(matchMedia('(hover: hover) and (pointer: fine)').matches){const pk=$('#peek')
  $('#list').addEventListener('pointermove',e=>{const a=e.target.closest('a');if(!a){pk.classList.remove('on');return}if(pi.getAttribute('src')!==a.dataset.img)pi.src=a.dataset.img;pk.style.left=(e.clientX+24)+'px';pk.style.top=(e.clientY-110)+'px';pk.classList.add('on')});
  $('#list').addEventListener('pointerleave',()=>pk.classList.remove('on'))}
 
+// in-page links: jump to the section and keep it in place while lazy pictures above it load
+function goTo(el){// jump straight there, and keep it in place while pictures above finish loading
+ const H=document.documentElement;H.style.scrollBehavior='auto';let stop=false,n=0;const j=()=>{if(!stop)el.scrollIntoView({behavior:'auto',block:'start'})};j();
+ const ro=new ResizeObserver(j);ro.observe(document.body);const iv=setInterval(()=>{j();if(++n>20)quit()},120);
+ const quit=()=>{if(stop)return;stop=true;ro.disconnect();clearInterval(iv);H.style.scrollBehavior=''};
+ setTimeout(()=>['wheel','touchstart','keydown','pointerdown'].forEach(ev=>addEventListener(ev,quit,{once:true,passive:true})),50)}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.getAttribute('href').length<2)return;const el=document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));if(!el)return;e.preventDefault();history.replaceState(null,'',a.getAttribute('href'));goTo(el)});
 // arriving from the playground (or any link with #section): keep the target in view while the page settles
 if(location.hash){const el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el){const H=document.documentElement;H.style.scrollBehavior='auto';let stop=false;const j=()=>{if(!stop)el.scrollIntoView({block:'start'})};
  j();requestAnimationFrame(j);const ro=new ResizeObserver(j);ro.observe(document.body);addEventListener('load',j);
